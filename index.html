@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite • Investidura de Acólito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #111111;
+      --card-bg: #faf6ee;
+      --black: #171717;
+      --gold: #b88d35;
+      --gold-light: #e3c987;
+      --gold-dark: #8e691e;
+      --text-main: #23201b;
+      --text-muted: #5c5346;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #27231c 0%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 3px solid var(--black);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .inner-border {
+      margin: 10px;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 26px 20px 30px;
+      text-align: center;
+    }
+
+    .top-banner {
+      background: var(--black);
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 9px 12px;
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .illustration {
+      margin: 4px auto 14px;
+      width: 140px;
+      height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .acolyte-name {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding: 6px 18px;
+      margin-bottom: 16px;
+    }
+
+    .verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 20px;
+      padding: 0 6px;
+    }
+
+    /* Contagem regressiva */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .time-box {
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 4px;
+    }
+
+    .time-box span {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .time-box small {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #d6cfc2;
+    }
+
+    /* Blocos de Evento */
+    .event-block {
+      background: var(--white);
+      border: 1px solid #e2d8c5;
+      border-left: 4px solid var(--black);
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .event-block.lunch {
+      border-left-color: var(--gold);
+    }
+
+    .event-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .event-detail {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      margin-top: 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--white);
+    }
+
+    /* Confirmação de Presença */
+    .rsvp-box {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--gold);
+    }
+
+    .rsvp-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-box p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #cfc4b0;
+      background: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--gold);
+      border-color: transparent;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="top-banner">Ad Maiorem Dei Gloriam</div>
+
+    <div class="inner-border">
+      <!-- Ilustração: Túnica branca sobre batina preta + Cruz -->
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 180 210" width="140" height="165" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cruz dourada ao fundo -->
+          <rect x="86" y="8" width="8" height="190" rx="2" fill="#B88D35"/>
+          <rect x="62" y="26" width="56" height="8" rx="2" fill="#B88D35"/>
+          <circle cx="90" cy="30" r="6" fill="#E3C987" stroke="#8E691E" stroke-width="1.5"/>
+
+          <!-- Batina Preta (parte inferior e gola) -->
+          <path d="M68 58 L112 58 L124 188 L56 188 Z" fill="#181818" stroke="#000000" stroke-width="2"/>
+          <!-- Colarinho -->
+          <rect x="76" y="48" width="28" height="12" rx="3" fill="#181818"/>
+          <rect x="84" y="49" width="12" height="5" rx="1" fill="#FAF6EE"/>
+
+          <!-- Mangas da batina preta -->
+          <path d="M55 68 L34 134 L46 138 L62 84 Z" fill="#181818"/>
+          <path d="M125 68 L146 134 L134 138 L118 84 Z" fill="#181818"/>
+
+          <!-- Túnica / Sobrepeliz Branca -->
+          <path d="M60 60 Q90 67 120 60 L132 145 L48 145 Z" fill="#FFFFFF" stroke="#D8CEBE" stroke-width="2"/>
+          <!-- Mangas largas brancas -->
+          <path d="M60 62 L35 122 L53 128 L66 86 Z" fill="#FFFFFF" stroke="#D8CEBE" stroke-width="2"/>
+          <path d="M120 62 L145 122 L127 128 L114 86 Z" fill="#FFFFFF" stroke="#D8CEBE" stroke-width="2"/>
+
+          <!-- Detalhes dourados na barra e mangas -->
+          <line x1="50" y1="137" x2="130" y2="137" stroke="#B88D35" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <line x1="37" y1="116" x2="54" y2="122" stroke="#B88D35" stroke-width="2"/>
+          <line x1="143" y1="116" x2="126" y2="122" stroke="#B88D35" stroke-width="2"/>
+
+          <!-- Pregas sutis -->
+          <line x1="76" y1="72" x2="72" y2="143" stroke="#EAE2D3" stroke-width="1.5"/>
+          <line x1="90" y1="74" x2="90" y2="143" stroke="#EAE2D3" stroke-width="1.5"/>
+          <line x1="104" y1="72" x2="108" y2="143" stroke="#EAE2D3" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <p class="subtitle">Convite Especial</p>
+      <h1>Investidura de Acólito</h1>
+      <div class="acolyte-name" id="nome-acolito">Seu Nome Aqui</div>
+
+      <p class="verse">
+        “Servir ao altar do Senhor é uma graça e uma alegria. Com o coração grato a Deus, convido você e sua família para celebrarem comigo este momento tão especial.”
+      </p>
+
+      <!-- Contagem Regressiva -->
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span id="dias">00</span><small>Dias</small></div>
+        <div class="time-box"><span id="horas">00</span><small>Horas</small></div>
+        <div class="time-box"><span id="minutos">00</span><small>Min</small></div>
+        <div class="time-box"><span id="segundos">00</span><small>Seg</small></div>
+      </div>
+
+      <!-- Bloco 1: Santa Missa -->
+      <section class="event-block">
+        <div class="event-tag">1º Momento • Celebração</div>
+        <h2 class="event-title">Santa Missa de Investidura</h2>
+        <p class="event-detail">📅 <strong>Data:</strong> <span id="data-missa">Domingo, 20 de Dezembro de 2026</span></p>
+        <p class="event-detail">⏰ <strong>Horário:</strong> <span id="hora-missa">10h00</span></p>
+        <p class="event-detail">⛪ <strong>Local:</strong> <span id="local-missa">Igreja Matriz - Centro</span></p>
+        <a id="link-mapa-missa" href="#" target="_blank" rel="noopener" class="btn btn-dark">
+          📍 Abrir localização da Igreja
+        </a>
+      </section>
+
+      <!-- Bloco 2: Almoço -->
+      <section class="event-block lunch">
+        <div class="event-tag">2º Momento • Confraternização</div>
+        <h2 class="event-title">Almoço em Família</h2>
+        <p class="event-detail">⏰ <strong>Horário:</strong> <span id="hora-almoco">Logo após a Santa Missa (12h00)</span></p>
+        <p class="event-detail">🍽️ <strong>Local:</strong> <span id="local-almoco">Salão Paroquial / Endereço do Almoço</span></p>
+        <a id="link-mapa-almoco" href="#" target="_blank" rel="noopener" class="btn btn-gold">
+          🗺️ Abrir localização do Almoço
+        </a>
+      </section>
+
+      <!-- Confirmação de Presença -->
+      <section class="rsvp-box">
+        <h2>Confirme sua Presença</h2>
+        <p>Preencha abaixo para confirmar sua ida à Missa e ao almoço pelo WhatsApp:</p>
+
+        <div class="input-group">
+          <input type="text" id="convidado-nome" placeholder="Seu nome e sobrenome" />
+          <select id="convidado-qtd">
+            <option value="1 pessoa (só eu)">1 pessoa (só eu)</option>
+            <option value="2 pessoas">2 pessoas</option>
+            <option value="3 pessoas">3 pessoas</option>
+            <option value="4 pessoas">4 pessoas</option>
+            <option value="5 ou mais pessoas">5 ou mais pessoas</option>
+          </select>
+          <select id="convidado-participacao">
+            <option value="na Santa Missa e no Almoço">Vou à Santa Missa e ao Almoço</option>
+            <option value="apenas na Santa Missa">Vou apenas à Santa Missa</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-dark" onclick="confirmarWhatsApp()">
+          ✅ Enviar Confirmação no WhatsApp
+        </button>
+      </section>
+
+      <p class="footer-note">Sua presença tornará este dia ainda mais abençoado!</p>
+    </div>
+  </main>
+
+  <script>
+    // ==========================================================
+    // EDITE APENAS AS INFORMAÇÕES ABAIXO COM OS SEUS DADOS:
+    // ==========================================================
+    const DADOS_CONVITE = {
+      nomeAcolito: "João Pedro",
+      dataISO: "2026-12-20T10:00:00", // Formato: AAAA-MM-DDTHH:MM:SS (para a contagem regressiva)
+      dataTexto: "Domingo, 20 de Dezembro de 2026",
+      horaMissa: "10h00",
+      localMissa: "Paróquia Imaculada Conceição - Borrazópolis, PR",
+      linkMapaMissa: "https://www.google.com/maps/search/?api=1&query=Paroquia+Imaculada+Conceicao+Borrazopolis+PR",
+
+      horaAlmoco: "Logo após a Missa (por volta das 12h00)",
+      localAlmoco: "Salão Paroquial (ao lado da Igreja)",
+      linkMapaAlmoco: "https://www.google.com/maps/search/?api=1&query=Paroquia+Imaculada+Conceicao+Borrazopolis+PR",
+
+      whatsappNumero: "5543999999999" // Coloque 55 + DDD + seu número (somente números)
+    };
+    // ==========================================================
+
+    // Preenche os dados na tela
+    document.getElementById("nome-acolito").textContent = DADOS_CONVITE.nomeAcolito;
+    document.getElementById("data-missa").textContent = DADOS_CONVITE.dataTexto;
+    document.getElementById("hora-missa").textContent = DADOS_CONVITE.horaMissa;
+    document.getElementById("local-missa").textContent = DADOS_CONVITE.localMissa;
+    document.getElementById("link-mapa-missa").href = DADOS_CONVITE.linkMapaMissa;
+
+    document.getElementById("hora-almoco").textContent = DADOS_CONVITE.horaAlmoco;
+    document.getElementById("local-almoco").textContent = DADOS_CONVITE.localAlmoco;
+    document.getElementById("link-mapa-almoco").href = DADOS_CONVITE.linkMapaAlmoco;
+
+    // Atualiza contagem regressiva
+    function atualizarContagem() {
+      const alvo = new Date(DADOS_CONVITE.dataISO).getTime();
+      const agora = new Date().getTime();
+      const diff = alvo - agora;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div class="time-box" style="grid-column: span 4;"><span>É hoje!</span><small>Louvado seja Deus</small></div>';
+        return;
+      }
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("dias").textContent = String(dias).padStart(2, "0");
+      document.getElementById("horas").textContent = String(horas).padStart(2, "0");
+      document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
+      document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
+    }
+
+    setInterval(atualizarContagem, 1000);
+    atualizarContagem();
+
+    // Envia confirmação formatada para o WhatsApp
+    function confirmarWhatsApp() {
+      const nome = document.getElementById("convidado-nome").value.trim();
+      const qtd = document.getElementById("convidado-qtd").value;
+      const part = document.getElementById("convidado-participacao").value;
+
+      if (!nome) {
+        alert("Por favor, digite o seu nome antes de confirmar.");
+        document.getElementById("convidado-nome").focus();
+        return;
+      }
+
+      const mensagem = `Olá, ${DADOS_CONVITE.nomeAcolito}! Aqui é *${nome}*. Confirmo presença (${qtd}) *${part}* na sua Investidura de Acólito!`;
+      const url = `https://wa.me/${DADOS_CONVITE.whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
